@@ -44,5 +44,7 @@ public class MainController : MonoBehaviour
 
         icon3tran.position = position;
 
+        Debug.LogWarning("pos " + icon3tran.position);
+
     }
 }
