@@ -16,6 +16,23 @@ public class MainController : MonoBehaviour
         icon3tran = icon3.transform;
 
         Debug.Log("pos " + icon3tran.position);
+
+        var gameObject = new GameObject();
+        var spriteRenderer = gameObject.AddComponent<SpriteRenderer>();
+        //var sprite = Resources.Load<Sprite>("fudgefuckericons/icons_08");
+
+        var texture = Resources.Load<Texture2D>("icons/icons_08");
+
+        Debug.LogError("error!" + texture);
+
+        var sprite = Sprite.Create(texture, new Rect(0, 0, 38, 38), new Vector2(16, 16));
+
+        spriteRenderer.sprite = sprite;
+
+        Vector2 v2 = new Vector2(0, 5);
+
+        gameObject.transform.position = v2;
+
     }
 
     // Update is called once per frame
@@ -44,7 +61,7 @@ public class MainController : MonoBehaviour
 
         icon3tran.position = position;
 
-        Debug.LogWarning("pos " + icon3tran.position);
+        //Debug.LogWarning("pos " + icon3tran.position);
 
     }
 }
