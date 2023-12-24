@@ -4,15 +4,24 @@ using UnityEngine;
 public class MainController : MonoBehaviour
 {
 
-    private List<Block> blocks = new List<Block>();
-
     private int frame = 0;
+
+    public List<Block> blocks = new List<Block>();
+
+    private int blocksCount = 0;
 
     void AddBlocks()
     {
         for (int i = 0; i < 10; i++)
         {
-            blocks.Add(new Block(i));
+            var blk = new GameObject("Block" + blocksCount);
+
+            var blockCmp = blk.AddComponent<Block>();
+
+            blocksCount++;
+
+            blockCmp.setCol(i);
+            blockCmp.setBlocks(blocks);
         }
     }
 
@@ -28,17 +37,15 @@ public class MainController : MonoBehaviour
     {
         frame++;
 
+
         if (frame % 100 == 0)
         {
-            if (blocks.Count < 190)
+            if (blocksCount < 90)
             {
                 AddBlocks();
             }
         }
 
-        foreach (Block b in blocks)
-        {
-            b.Move();
-        }
+
     }
 }
