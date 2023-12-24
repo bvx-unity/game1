@@ -1,14 +1,21 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+
+
 
 public class MainController : MonoBehaviour
 {
 
+    const int MAX_BLOCKS = 190;
+
     private int frame = 0;
 
-    public List<Block> blocks = new List<Block>();
+    public Block[] blocks = null;
 
     private int blocksCount = 0;
+
+    public Block lastBlock = null;
 
     void AddBlocks()
     {
@@ -17,6 +24,11 @@ public class MainController : MonoBehaviour
             var blk = new GameObject("Block" + blocksCount);
 
             var blockCmp = blk.AddComponent<Block>();
+
+            if (blocksCount == MAX_BLOCKS - 1)
+            {
+                lastBlock = blockCmp;
+            }
 
             blocksCount++;
 
@@ -28,6 +40,8 @@ public class MainController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        blocks = new Block[10];
+
         AddBlocks();
 
     }
@@ -40,12 +54,34 @@ public class MainController : MonoBehaviour
 
         if (frame % 100 == 0)
         {
-            if (blocksCount < 90)
+            if (blocksCount < MAX_BLOCKS)
             {
                 AddBlocks();
             }
         }
 
+
+        if (lastBlock != null && !lastBlock.getDirection())
+        {
+            DestroyAllBlocks();
+            lastBlock = null;
+            for (var i = 0; i < blocks.Length; i++)
+            {
+                blocks[i] = null;
+            }
+            blocksCount = 0;
+        }
+
+    }
+
+    private void DestroyAllBlocks()
+    {
+        var allBocks = GameObject.FindGameObjectsWithTag("block");
+
+        foreach (var b in allBocks)
+        {
+            Destroy(b);
+        }
 
     }
 }

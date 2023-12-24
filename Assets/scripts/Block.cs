@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.ConstrainedExecution;
 using System.Threading.Tasks;
 using Unity.VisualScripting;
+using Unity.VisualScripting.Dependencies.Sqlite;
 using UnityEditorInternal;
 using UnityEngine;
 
@@ -14,15 +15,15 @@ public class Block : MonoBehaviour
     private GameObject icon3;
     private Transform icon3tran;
     private bool direction = true;
-    private float col;
-    private List<Block> blocks;
+    private int col;
+    private Block[] blocks = null;
 
     void Start()
     {
         icon3 = gameObject;
         icon3tran = icon3.transform;
 
-        Debug.Log("pos " + icon3tran.position);
+        //Debug.Log("pos " + icon3tran.position);
 
         var spriteRenderer = icon3.AddComponent<SpriteRenderer>();
         //var sprite = Resources.Load<Sprite>("fudgefuckericons/icons_08");
@@ -35,7 +36,7 @@ public class Block : MonoBehaviour
 
         spriteRenderer.sprite = sprite;
 
-        Vector2 v2 = new Vector2(3.3f + (col * colwidth), 11f);
+        Vector2 v2 = new Vector2(3.3f + ((float)col * colwidth), 11f);
 
         icon3.transform.position = v2;
 
@@ -43,9 +44,14 @@ public class Block : MonoBehaviour
 
     }
 
-    public void setCol(float col)
+    public void setCol(int col)
     {
         this.col = col;
+    }
+
+    public bool getDirection()
+    {
+        return direction;
     }
 
     public void Update()
@@ -55,40 +61,41 @@ public class Block : MonoBehaviour
 
         if (direction)
         {
-            position.y = position.y - 0.005f;
-        }
+            position.y = position.y - 0.05f;
 
-        if (position.y < 2f)
-        {
-            direction = false;
-        }
-
-        // check for collision
-        //var otherBlocks = new Block[0]; //GameObject.FindGameObjectsWithTag("block");
-
-        foreach (var go in blocks)
-        {
-
-            if (go.name != icon3.name)
+            if (position.y < 1.5f)
             {
-
-                Vector2 goPos = go.transform.position;
-
-                if (position.y < goPos.y + 0.5f && position.x == goPos.x)
+                direction = false;
+                blocks[col] = this;
+            }
+            else
+            {
+                if (blocks != null && blocks.Length > col)
                 {
-                    direction = false;
+                    var go = blocks[col];
+
+                    if (go != null)
+                    {
+                        Vector2 goPos = go.transform.position;
+
+                        if (position.y < goPos.y + 0.5f && position.x == goPos.x)
+                        {
+                            direction = false;
+                            blocks[col] = this;
+                        }
+                    }
                 }
             }
+
+            icon3tran.position = position;
         }
-
-        icon3tran.position = position;
-
         //Debug.LogWarning("pos " + icon3tran.position);
 
     }
 
-    internal void setBlocks(List<Block> blocks)
+    internal void setBlocks(Block[] blocks)
     {
+        //Debug.LogError("setting" + blocks.Length);
         this.blocks = blocks;
     }
 }
