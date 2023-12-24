@@ -52,7 +52,7 @@ public class MainController : MonoBehaviour
         frame++;
 
 
-        if (frame % 100 == 0)
+        if (frame % 25 == 0)
         {
             if (blocksCount < MAX_BLOCKS)
             {

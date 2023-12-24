@@ -61,7 +61,7 @@ public class Block : MonoBehaviour
 
         if (direction)
         {
-            position.y = position.y - 0.05f;
+            position.y = position.y - 0.1f;
 
             if (position.y < 1.5f)
             {
