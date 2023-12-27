@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.PlayerLoop;
 
 
 
@@ -17,7 +20,7 @@ public class MainController : MonoBehaviour
 
     public Block lastBlock = null;
 
-    void AddBlocks()
+    void AddBlocks(int row)
     {
         for (int i = 0; i < 10; i++)
         {
@@ -33,6 +36,8 @@ public class MainController : MonoBehaviour
             blocksCount++;
 
             blockCmp.setCol(i);
+            blockCmp.row = row;
+            blockCmp.direction = false;
             blockCmp.setBlocks(blocks);
         }
     }
@@ -42,7 +47,10 @@ public class MainController : MonoBehaviour
     {
         blocks = new Block[10];
 
-        AddBlocks();
+        for (var i = 0; i < 10; i++)
+        {
+            AddBlocks(i);
+        }
 
     }
 
@@ -52,14 +60,19 @@ public class MainController : MonoBehaviour
         frame++;
 
 
-        if (frame % 25 == 0)
+        if (frame % 250 == 0)
         {
-            if (blocksCount < MAX_BLOCKS)
+            DestroyAllBlocks();
+            for (var i = 0; i < 10; i++)
             {
-                AddBlocks();
+                AddBlocks(i);
             }
-        }
 
+        }
+        if (blocksCount < MAX_BLOCKS)
+        {
+            //AddBlocks();
+        }
 
         if (lastBlock != null && !lastBlock.getDirection())
         {
@@ -71,6 +84,7 @@ public class MainController : MonoBehaviour
             }
             blocksCount = 0;
         }
+
 
     }
 

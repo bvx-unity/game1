@@ -1,21 +1,18 @@
-using System;
-using System.Collections.Generic;
-using System.Runtime.ConstrainedExecution;
-using System.Threading.Tasks;
-using Unity.VisualScripting;
-using Unity.VisualScripting.Dependencies.Sqlite;
-using UnityEditorInternal;
 using UnityEngine;
 
 public class Block : MonoBehaviour
 {
 
     private const float colwidth = 0.5f;
+    private const float rowheight = 0.5f;
 
     private GameObject icon3;
     private Transform icon3tran;
-    private bool direction = true;
+    public bool direction = true;
     private int col;
+
+    public int row { get; set; }
+
     private Block[] blocks = null;
 
     void Start()
@@ -36,7 +33,7 @@ public class Block : MonoBehaviour
 
         spriteRenderer.sprite = sprite;
 
-        Vector2 v2 = new Vector2(3.3f + ((float)col * colwidth), 11f);
+        Vector2 v2 = new Vector2(3.65f + ((float)col * colwidth), 3.0f + ((float)row * rowheight));
 
         icon3.transform.position = v2;
 
@@ -61,24 +58,32 @@ public class Block : MonoBehaviour
 
         if (direction)
         {
-            position.y = position.y - 0.1f;
+            position.y = position.y - 1f;
 
             if (position.y < 1.5f)
             {
                 direction = false;
                 blocks[col] = this;
+
+                //Debug.LogError("SETTING GO " + col);
             }
             else
             {
+
                 if (blocks != null && blocks.Length > col)
                 {
                     var go = blocks[col];
+
+                    if (go is null)
+                    {
+                        //Debug.LogError("GO IS NULL" + col);
+                    }
 
                     if (go != null)
                     {
                         Vector2 goPos = go.transform.position;
 
-                        if (position.y < goPos.y + 0.5f && position.x == goPos.x)
+                        if (position.y < goPos.y + 1.5f && position.x == goPos.x)
                         {
                             direction = false;
                             blocks[col] = this;
