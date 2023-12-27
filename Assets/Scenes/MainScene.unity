@@ -244,6 +244,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1256a40e83673894e8da79ef48a4e8a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  blocks: []
+  lastBlock: {fileID: 0}
 --- !u!4 &1767302593
 Transform:
   m_ObjectHideFlags: 0

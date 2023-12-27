@@ -117,6 +117,7 @@ public class Block : MonoBehaviour
             Debug.LogError("my wp:" + gameObject.transform.position + " my lp:" + gameObject.transform.localPosition);
             Debug.LogError("vp:" + vppos);
             Debug.LogError("my parent" + gameObject.transform.parent);
+            //Camera.main.transform.position
 
         }
 
