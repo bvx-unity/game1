@@ -104,6 +104,22 @@ public class Block : MonoBehaviour
         }
         //Debug.LogWarning("pos " + icon3tran.position);
 
+        if (Input.GetMouseButtonDown(0) && gameObject.name == "Block0")
+        {
+            var ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+            var worldpos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            var vppos = Camera.main.ScreenToViewportPoint(Input.mousePosition);
+
+            Debug.LogError("click " + gameObject.name);
+            Debug.LogError("ray:" + ray);
+            Debug.LogError("mi:" + Input.mousePosition);
+            Debug.LogError("wp:" + worldpos);
+            Debug.LogError("my wp:" + gameObject.transform.position + " my lp:" + gameObject.transform.localPosition);
+            Debug.LogError("vp:" + vppos);
+            Debug.LogError("my parent" + gameObject.transform.parent);
+
+        }
+
     }
 
     internal void setBlocks(Block[] blocks)

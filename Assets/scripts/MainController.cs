@@ -37,7 +37,7 @@ public class MainController : MonoBehaviour
 
             blockCmp.setCol(i);
             blockCmp.row = row;
-            blockCmp.direction = false;
+            //blockCmp.direction = false;
             blockCmp.setBlocks(blocks);
         }
     }
