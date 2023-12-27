@@ -5,6 +5,9 @@ public class Block : MonoBehaviour
 
     private const float colwidth = 0.5f;
     private const float rowheight = 0.5f;
+    private const float speed = 1f;
+    private const float floor = 3.0f;
+
 
     private GameObject icon3;
     private Transform icon3tran;
@@ -33,7 +36,7 @@ public class Block : MonoBehaviour
 
         spriteRenderer.sprite = sprite;
 
-        Vector2 v2 = new Vector2(3.65f + ((float)col * colwidth), 3.0f + ((float)row * rowheight));
+        Vector2 v2 = new Vector2(3.65f + ((float)col * colwidth), floor + ((float)row * rowheight));
 
         icon3.transform.position = v2;
 
@@ -58,9 +61,8 @@ public class Block : MonoBehaviour
 
         if (direction)
         {
-            position.y = position.y - 1f;
 
-            if (position.y < 1.5f)
+            if (position.y - speed < floor)
             {
                 direction = false;
                 blocks[col] = this;
@@ -83,7 +85,7 @@ public class Block : MonoBehaviour
                     {
                         Vector2 goPos = go.transform.position;
 
-                        if (position.y < goPos.y + 1.5f && position.x == goPos.x)
+                        if (position.y - speed < goPos.y + rowheight && position.x == goPos.x)
                         {
                             direction = false;
                             blocks[col] = this;
@@ -92,7 +94,13 @@ public class Block : MonoBehaviour
                 }
             }
 
-            icon3tran.position = position;
+            if (direction)
+            {
+                position.y = position.y - speed;
+                icon3tran.position = position;
+            }
+
+
         }
         //Debug.LogWarning("pos " + icon3tran.position);
 

@@ -62,11 +62,11 @@ public class MainController : MonoBehaviour
 
         if (frame % 250 == 0)
         {
-            DestroyAllBlocks();
-            for (var i = 0; i < 10; i++)
-            {
-                AddBlocks(i);
-            }
+            //DestroyAllBlocks();
+            //for (var i = 0; i < 10; i++)
+            //{
+            //AddBlocks(i);
+            //}
 
         }
         if (blocksCount < MAX_BLOCKS)
