@@ -15,10 +15,11 @@ public class Icon
     static Icon()
     {
         _textures.Add(Resources.Load<Texture2D>("icons/icons_03"));
-        _textures.Add(Resources.Load<Texture2D>("icons/icons_05"));
+        //_textures.Add(Resources.Load<Texture2D>("icons/icons_05"));
         _textures.Add(Resources.Load<Texture2D>("icons/icons_08"));
-        _textures.Add(Resources.Load<Texture2D>("icons/icons_11"));
+        //_textures.Add(Resources.Load<Texture2D>("icons/icons_11"));
         _textures.Add(Resources.Load<Texture2D>("icons/icons_14"));
+        /*
         _textures.Add(Resources.Load<Texture2D>("icons/icons_21"));
         _textures.Add(Resources.Load<Texture2D>("icons/icons_23"));
         _textures.Add(Resources.Load<Texture2D>("icons/icons_29"));
@@ -33,6 +34,7 @@ public class Icon
         _textures.Add(Resources.Load<Texture2D>("icons/icons_57"));
         _textures.Add(Resources.Load<Texture2D>("icons/icons_58"));
         _textures.Add(Resources.Load<Texture2D>("icons/icons_60"));
+        */
     }
 
     public static Texture2D randomText()

@@ -105,20 +105,25 @@ public class Block : MonoBehaviour
         }
         //Debug.LogWarning("pos " + icon3tran.position);
 
-        if (Input.GetMouseButtonDown(0) && gameObject.name == "Block0")
+        if (Input.GetMouseButtonDown(0))
         {
-            var ray = Camera.main.ScreenPointToRay(Input.mousePosition);
             var worldpos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-            var vppos = Camera.main.ScreenToViewportPoint(Input.mousePosition);
 
-            Debug.LogError("click " + gameObject.name);
-            Debug.LogError("ray:" + ray);
-            Debug.LogError("mi:" + Input.mousePosition);
-            Debug.LogError("wp:" + worldpos);
-            Debug.LogError("my wp:" + gameObject.transform.position + " my lp:" + gameObject.transform.localPosition);
-            Debug.LogError("vp:" + vppos);
-            Debug.LogError("my cam" + Camera.main.transform.position);
+            var myloc = gameObject.transform.localPosition;
+
+            if (gameObject.name == "Block0")
+            {
+                Debug.Log(myloc + " v " + worldpos);
+            }
             //
+
+            if (worldpos.x >= myloc.x && worldpos.x <= myloc.x + colwidth)
+            {
+                if (worldpos.y >= myloc.y && worldpos.y <= myloc.y + rowheight)
+                {
+                    Debug.Log("Clicked block:" + gameObject.name);
+                }
+            }
 
         }
 
