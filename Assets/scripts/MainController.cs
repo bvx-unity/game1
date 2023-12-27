@@ -22,7 +22,7 @@ public class MainController : MonoBehaviour
 
     void AddBlocks(int row)
     {
-        for (int i = 0; i < 10; i++)
+        for (int i = 0; i < 9; i++)
         {
             var blk = new GameObject("Block" + blocksCount);
 

@@ -6,8 +6,9 @@ public class Block : MonoBehaviour
     private const float colwidth = 0.5f;
     private const float rowheight = 0.5f;
     private const float speed = 1f;
-    private const float floor = 3.0f;
+    private const float floor = -3.0f;
 
+    private const float side = -2.2f;
 
     private GameObject icon3;
     private Transform icon3tran;
@@ -32,11 +33,11 @@ public class Block : MonoBehaviour
 
         //Debug.LogError("error!" + texture);
 
-        var sprite = Sprite.Create(texture, new Rect(0, 0, 38, 38), new Vector2(16, 16));
+        var sprite = Sprite.Create(texture, new Rect(0, 0, 38, 38), new Vector2(0, 0));
 
         spriteRenderer.sprite = sprite;
 
-        Vector2 v2 = new Vector2(3.65f + ((float)col * colwidth), floor + ((float)row * rowheight));
+        Vector2 v2 = new Vector2(side + ((float)col * colwidth), floor + ((float)row * rowheight));
 
         icon3.transform.position = v2;
 
@@ -116,8 +117,8 @@ public class Block : MonoBehaviour
             Debug.LogError("wp:" + worldpos);
             Debug.LogError("my wp:" + gameObject.transform.position + " my lp:" + gameObject.transform.localPosition);
             Debug.LogError("vp:" + vppos);
-            Debug.LogError("my parent" + gameObject.transform.parent);
-            //Camera.main.transform.position
+            Debug.LogError("my cam" + Camera.main.transform.position);
+            //
 
         }
 
