@@ -72,7 +72,7 @@ public class Block : MonoBehaviour
                 if (worldpos.y >= myloc.y && worldpos.y <= myloc.y + rowheight)
                 {
                     Debug.Log("Clicked " + row + ":" + col);
-                    controller.Clicked(row, col);
+                    StartCoroutine(controller.Clicked(row, col));
                 }
             }
 

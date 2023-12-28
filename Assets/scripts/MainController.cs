@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Data;
 using System.Reflection;
@@ -79,22 +80,22 @@ public class MainController : MonoBehaviour
 
     }
 
-    internal void Clicked(int row, int col)
+    internal IEnumerator Clicked(int row, int col)
     {
 
-        if (frame < waitTillFrame)
+        if (frame > waitTillFrame)
         {
-            return;
-        }
 
-        waitTillFrame = frame + WAIT_FRAMES;
+            waitTillFrame = frame + WAIT_FRAMES;
 
-        Destroy(blocks[row][col].gameObject);
-        for (var i = row; i < 8; i++)
-        {
-            blocks[i][col] = blocks[i + 1][col];
-            blocks[i][col].row = i;
+            Destroy(blocks[row][col].gameObject);
+            for (var i = row; i < 8; i++)
+            {
+                blocks[i][col] = blocks[i + 1][col];
+                blocks[i][col].row = i;
+            }
+            yield return new WaitForSeconds(1);
+            AddBlock(8, col);
         }
-        AddBlock(8, col);
     }
 }
