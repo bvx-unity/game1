@@ -33,6 +33,7 @@ public class MainController : MonoBehaviour
             blocksCount++;
             blockCmp.col = i;
             blockCmp.row = row;
+            blockCmp.controller = this;
 
             blocks[row][i] = blockCmp;
 
@@ -69,5 +70,11 @@ public class MainController : MonoBehaviour
             Destroy(b);
         }
 
+    }
+
+    internal void Clicked(int row, int col)
+    {
+        Destroy(blocks[row][col].gameObject);
+        blocks[row][col] = null;
     }
 }

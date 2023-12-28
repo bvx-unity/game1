@@ -15,6 +15,8 @@ public class Block : MonoBehaviour
     public int col { get; set; }
     public int row { get; set; }
 
+    public MainController controller;
+
     void Start()
     {
         icon3 = gameObject;
@@ -69,7 +71,8 @@ public class Block : MonoBehaviour
             {
                 if (worldpos.y >= myloc.y && worldpos.y <= myloc.y + rowheight)
                 {
-                    Debug.Log("Clicked block:" + gameObject.name);
+                    Debug.Log("Clicked " + row + ":" + col);
+                    controller.Clicked(row, col);
                 }
             }
 
