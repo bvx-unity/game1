@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Reflection;
+using JetBrains.Annotations;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.PlayerLoop;
@@ -14,41 +16,38 @@ public class MainController : MonoBehaviour
 
     private int frame = 0;
 
-    public Block[] blocks = null;
+    public Block[][] blocks;
 
     private int blocksCount = 0;
 
-    public Block lastBlock = null;
-
     void AddBlocks(int row)
     {
+
+
         for (int i = 0; i < 9; i++)
         {
             var blk = new GameObject("Block" + blocksCount);
 
             var blockCmp = blk.AddComponent<Block>();
 
-            if (blocksCount == MAX_BLOCKS - 1)
-            {
-                lastBlock = blockCmp;
-            }
-
             blocksCount++;
-
-            blockCmp.setCol(i);
+            blockCmp.col = i;
             blockCmp.row = row;
-            //blockCmp.direction = false;
-            blockCmp.setBlocks(blocks);
+
+            blocks[row][i] = blockCmp;
+
         }
     }
 
     // Start is called before the first frame update
     void Start()
     {
-        blocks = new Block[10];
 
-        for (var i = 0; i < 10; i++)
+        blocks = new Block[9][];
+
+        for (var i = 0; i < 9; i++)
         {
+            blocks[i] = new Block[9];
             AddBlocks(i);
         }
 
@@ -58,33 +57,6 @@ public class MainController : MonoBehaviour
     void Update()
     {
         frame++;
-
-
-        if (frame % 250 == 0)
-        {
-            //DestroyAllBlocks();
-            //for (var i = 0; i < 10; i++)
-            //{
-            //AddBlocks(i);
-            //}
-
-        }
-        if (blocksCount < MAX_BLOCKS)
-        {
-            //AddBlocks();
-        }
-
-        if (lastBlock != null && !lastBlock.getDirection())
-        {
-            DestroyAllBlocks();
-            lastBlock = null;
-            for (var i = 0; i < blocks.Length; i++)
-            {
-                blocks[i] = null;
-            }
-            blocksCount = 0;
-        }
-
 
     }
 

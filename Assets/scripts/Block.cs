@@ -12,12 +12,8 @@ public class Block : MonoBehaviour
 
     private GameObject icon3;
     private Transform icon3tran;
-    public bool direction = true;
-    private int col;
-
+    public int col { get; set; }
     public int row { get; set; }
-
-    private Block[] blocks = null;
 
     void Start()
     {
@@ -45,77 +41,29 @@ public class Block : MonoBehaviour
 
     }
 
-    public void setCol(int col)
-    {
-        this.col = col;
-    }
-
-    public bool getDirection()
-    {
-        return direction;
-    }
 
     public void Update()
     {
 
         Vector2 position = icon3tran.position;
 
-        if (direction)
+        var ypos = floor + ((float)row * rowheight);
+
+        if (position.y < ypos)
         {
-
-            if (position.y - speed < floor)
+            position.y = position.y - speed;
+            if (position.y < ypos)
             {
-                direction = false;
-                blocks[col] = this;
-
-                //Debug.LogError("SETTING GO " + col);
+                position.y = ypos;
             }
-            else
-            {
-
-                if (blocks != null && blocks.Length > col)
-                {
-                    var go = blocks[col];
-
-                    if (go is null)
-                    {
-                        //Debug.LogError("GO IS NULL" + col);
-                    }
-
-                    if (go != null)
-                    {
-                        Vector2 goPos = go.transform.position;
-
-                        if (position.y - speed < goPos.y + rowheight && position.x == goPos.x)
-                        {
-                            direction = false;
-                            blocks[col] = this;
-                        }
-                    }
-                }
-            }
-
-            if (direction)
-            {
-                position.y = position.y - speed;
-                icon3tran.position = position;
-            }
-
-
+            icon3tran.position = position;
         }
-        //Debug.LogWarning("pos " + icon3tran.position);
 
         if (Input.GetMouseButtonDown(0))
         {
             var worldpos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
 
             var myloc = gameObject.transform.localPosition;
-
-            if (gameObject.name == "Block0")
-            {
-                Debug.Log(myloc + " v " + worldpos);
-            }
-            //
 
             if (worldpos.x >= myloc.x && worldpos.x <= myloc.x + colwidth)
             {
@@ -127,11 +75,5 @@ public class Block : MonoBehaviour
 
         }
 
-    }
-
-    internal void setBlocks(Block[] blocks)
-    {
-        //Debug.LogError("setting" + blocks.Length);
-        this.blocks = blocks;
     }
 }
