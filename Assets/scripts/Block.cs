@@ -5,7 +5,7 @@ public class Block : MonoBehaviour
 
     private const float colwidth = 0.5f;
     private const float rowheight = 0.5f;
-    private const float speed = 1f;
+    private const float speed = 0.005f;
     private const float floor = -3.0f;
 
     private const float side = -2.2f;
@@ -51,7 +51,7 @@ public class Block : MonoBehaviour
 
         var ypos = floor + ((float)row * rowheight);
 
-        if (position.y < ypos)
+        if (position.y > ypos)
         {
             position.y = position.y - speed;
             if (position.y < ypos)
@@ -61,7 +61,7 @@ public class Block : MonoBehaviour
             icon3tran.position = position;
         }
 
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonUp(0))
         {
             var worldpos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
 

@@ -12,6 +12,8 @@ using UnityEngine.PlayerLoop;
 public class MainController : MonoBehaviour
 {
 
+    const int WAIT_FRAMES = 25;
+
     const int MAX_BLOCKS = 190;
 
     private int frame = 0;
@@ -19,6 +21,21 @@ public class MainController : MonoBehaviour
     public Block[][] blocks;
 
     private int blocksCount = 0;
+    private int waitTillFrame = 0;
+
+    void AddBlock(int row, int col)
+    {
+        var blk = new GameObject("Block" + blocksCount);
+
+        var blockCmp = blk.AddComponent<Block>();
+
+        blocksCount++;
+        blockCmp.col = col;
+        blockCmp.row = row;
+        blockCmp.controller = this;
+
+        blocks[row][col] = blockCmp;
+    }
 
     void AddBlocks(int row)
     {
@@ -26,17 +43,7 @@ public class MainController : MonoBehaviour
 
         for (int i = 0; i < 9; i++)
         {
-            var blk = new GameObject("Block" + blocksCount);
-
-            var blockCmp = blk.AddComponent<Block>();
-
-            blocksCount++;
-            blockCmp.col = i;
-            blockCmp.row = row;
-            blockCmp.controller = this;
-
-            blocks[row][i] = blockCmp;
-
+            AddBlock(row, i);
         }
     }
 
@@ -74,7 +81,20 @@ public class MainController : MonoBehaviour
 
     internal void Clicked(int row, int col)
     {
+
+        if (frame < waitTillFrame)
+        {
+            return;
+        }
+
+        waitTillFrame = frame + WAIT_FRAMES;
+
         Destroy(blocks[row][col].gameObject);
-        blocks[row][col] = null;
+        for (var i = row; i < 8; i++)
+        {
+            blocks[i][col] = blocks[i + 1][col];
+            blocks[i][col].row = i;
+        }
+        AddBlock(8, col);
     }
 }
