@@ -16,6 +16,7 @@ public class Block : MonoBehaviour
     public int row { get; set; }
 
     public MainController controller;
+    internal int startRow;
 
     void Start()
     {
@@ -35,14 +36,13 @@ public class Block : MonoBehaviour
 
         spriteRenderer.sprite = sprite;
 
-        Vector2 v2 = new Vector2(side + ((float)col * colwidth), floor + ((float)row * rowheight));
+        Vector2 v2 = new Vector2(side + ((float)col * colwidth), floor + ((float)startRow * rowheight));
 
         icon3.transform.position = v2;
 
         icon3.tag = "block";
 
     }
-
 
     public void Update()
     {

@@ -32,8 +32,16 @@ public class MainController : MonoBehaviour
 
         blocksCount++;
         blockCmp.col = col;
-        blockCmp.row = row;
+        blockCmp.startRow = row;
         blockCmp.controller = this;
+
+        if (row == 9)
+        {
+            row = 8;
+
+        }
+
+        blockCmp.row = row;
 
         blocks[row][col] = blockCmp;
     }
@@ -94,8 +102,9 @@ public class MainController : MonoBehaviour
                 blocks[i][col] = blocks[i + 1][col];
                 blocks[i][col].row = i;
             }
-            yield return new WaitForSeconds(1);
-            AddBlock(8, col);
+            AddBlock(9, col);
         }
+
+        yield return null;
     }
 }
