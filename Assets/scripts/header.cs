@@ -25,7 +25,7 @@ public class Header : MonoBehaviour
 
         //Debug.LogError("error!" + texture);
 
-        var sprite = Sprite.Create(texture, new Rect(0, 700, 490, 360), new Vector2(0, 0));
+        var sprite = Sprite.Create(texture, new Rect(0, 650, 490, 410), new Vector2(0, 0));
 
         spriteRenderer.sprite = sprite;
 
