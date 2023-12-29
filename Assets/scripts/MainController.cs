@@ -21,7 +21,8 @@ public class MainController : MonoBehaviour
 
     private int blocksCount = 0;
     private int waitTillFrame = 0;
-    private Background backCmp;
+    private Footer backCmp;
+    private Header headCmp;
 
     void AddBlock(int row, int col)
     {
@@ -55,11 +56,20 @@ public class MainController : MonoBehaviour
         }
     }
 
-    void AddBack()
+    void AddFooter()
     {
-        var back = new GameObject("Back");
+        var back = new GameObject("footer");
 
-        backCmp = back.AddComponent<Background>();
+        backCmp = back.AddComponent<Footer>();
+
+    }
+
+
+    void AddHeader()
+    {
+        var back = new GameObject("header");
+
+        headCmp = back.AddComponent<Header>();
 
     }
 
@@ -67,7 +77,8 @@ public class MainController : MonoBehaviour
     void Start()
     {
 
-        AddBack();
+        AddHeader();
+        AddFooter();
 
         blocks = new Block[9][];
 
