@@ -1,14 +1,5 @@
-using System;
 using System.Collections;
-using System.Collections.Generic;
-using System.Data;
-using System.Reflection;
-using JetBrains.Annotations;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.PlayerLoop;
-
-
 
 public class MainController : MonoBehaviour
 {
@@ -24,6 +15,8 @@ public class MainController : MonoBehaviour
     private Footer backCmp;
     private Header headCmp;
 
+    private AtomicBoolean ignoreInput = new();
+
     void AddBlock(int row, int col)
     {
         var blk = new GameObject("Block" + blocksCount);
@@ -38,7 +31,6 @@ public class MainController : MonoBehaviour
         if (row == 9)
         {
             row = 8;
-
         }
 
         blockCmp.row = row;
@@ -111,18 +103,23 @@ public class MainController : MonoBehaviour
     internal IEnumerator Clicked(int row, int col)
     {
 
-        if (frame > waitTillFrame)
+        try
         {
-
-            waitTillFrame = frame + WAIT_FRAMES;
-
-            Destroy(blocks[row][col].gameObject);
-            for (var i = row; i < 8; i++)
+            if (ignoreInput.CompareAndSet(false, true))
             {
-                blocks[i][col] = blocks[i + 1][col];
-                blocks[i][col].row = i;
+
+                Destroy(blocks[row][col].gameObject);
+                for (var i = row; i < 8; i++)
+                {
+                    blocks[i][col] = blocks[i + 1][col];
+                    blocks[i][col].row = i;
+                }
+                AddBlock(9, col);
             }
-            AddBlock(9, col);
+        }
+        finally
+        {
+            ignoreInput.CompareAndSet(true, false);
         }
 
         yield return null;
