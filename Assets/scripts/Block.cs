@@ -3,24 +3,28 @@ using UnityEngine;
 public class Block : MonoBehaviour
 {
 
+    private static System.Random rnd = new System.Random();
+
     private const float colwidth = 0.5f;
     private const float rowheight = 0.5f;
-    private const float speed = 1f;
+    private const float speed = 0.005f;
     private const float floor = -3.0f;
 
     private const float side = -2.2f;
-
+    private int iconNum;
     private GameObject icon3;
     private Transform icon3tran;
-    public bool direction = true;
-    private int col;
-
+    public int col { get; set; }
     public int row { get; set; }
 
-    private Block[] blocks = null;
+    public MainController controller;
+    internal int startRow;
 
     void Start()
     {
+
+        iconNum = rnd.Next(Icon.GetCount());
+
         icon3 = gameObject;
         icon3tran = icon3.transform;
 
@@ -29,7 +33,7 @@ public class Block : MonoBehaviour
         var spriteRenderer = icon3.AddComponent<SpriteRenderer>();
         //var sprite = Resources.Load<Sprite>("fudgefuckericons/icons_08");
 
-        var texture = Icon.randomText();
+        var texture = Icon.GetTexture(iconNum);
 
         //Debug.LogError("error!" + texture);
 
@@ -37,7 +41,7 @@ public class Block : MonoBehaviour
 
         spriteRenderer.sprite = sprite;
 
-        Vector2 v2 = new Vector2(side + ((float)col * colwidth), floor + ((float)row * rowheight));
+        Vector2 v2 = new Vector2(side + ((float)col * colwidth), floor + ((float)startRow * rowheight));
 
         icon3.transform.position = v2;
 
@@ -45,93 +49,39 @@ public class Block : MonoBehaviour
 
     }
 
-    public void setCol(int col)
-    {
-        this.col = col;
-    }
-
-    public bool getDirection()
-    {
-        return direction;
-    }
-
     public void Update()
     {
 
         Vector2 position = icon3tran.position;
 
-        if (direction)
+        var ypos = floor + ((float)row * rowheight);
+
+        if (position.y > ypos)
         {
-
-            if (position.y - speed < floor)
+            position.y = position.y - speed;
+            if (position.y < ypos)
             {
-                direction = false;
-                blocks[col] = this;
-
-                //Debug.LogError("SETTING GO " + col);
+                position.y = ypos;
             }
-            else
-            {
-
-                if (blocks != null && blocks.Length > col)
-                {
-                    var go = blocks[col];
-
-                    if (go is null)
-                    {
-                        //Debug.LogError("GO IS NULL" + col);
-                    }
-
-                    if (go != null)
-                    {
-                        Vector2 goPos = go.transform.position;
-
-                        if (position.y - speed < goPos.y + rowheight && position.x == goPos.x)
-                        {
-                            direction = false;
-                            blocks[col] = this;
-                        }
-                    }
-                }
-            }
-
-            if (direction)
-            {
-                position.y = position.y - speed;
-                icon3tran.position = position;
-            }
-
-
+            icon3tran.position = position;
         }
-        //Debug.LogWarning("pos " + icon3tran.position);
 
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonUp(0))
         {
             var worldpos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
 
             var myloc = gameObject.transform.localPosition;
 
-            if (gameObject.name == "Block0")
-            {
-                Debug.Log(myloc + " v " + worldpos);
-            }
-            //
-
             if (worldpos.x >= myloc.x && worldpos.x <= myloc.x + colwidth)
             {
                 if (worldpos.y >= myloc.y && worldpos.y <= myloc.y + rowheight)
                 {
-                    Debug.Log("Clicked block:" + gameObject.name);
+                    Debug.Log("Clicked " + row + ":" + col);
+                    StartCoroutine(controller.Clicked(row, col));
                 }
             }
 
         }
 
-    }
-
-    internal void setBlocks(Block[] blocks)
-    {
-        //Debug.LogError("setting" + blocks.Length);
-        this.blocks = blocks;
     }
 }
