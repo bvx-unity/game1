@@ -3,13 +3,15 @@ using UnityEngine;
 public class Block : MonoBehaviour
 {
 
+    private static System.Random rnd = new System.Random();
+
     private const float colwidth = 0.5f;
     private const float rowheight = 0.5f;
     private const float speed = 0.005f;
     private const float floor = -3.0f;
 
     private const float side = -2.2f;
-
+    private int iconNum;
     private GameObject icon3;
     private Transform icon3tran;
     public int col { get; set; }
@@ -20,6 +22,9 @@ public class Block : MonoBehaviour
 
     void Start()
     {
+
+        iconNum = rnd.Next(Icon.GetCount());
+
         icon3 = gameObject;
         icon3tran = icon3.transform;
 
@@ -28,7 +33,7 @@ public class Block : MonoBehaviour
         var spriteRenderer = icon3.AddComponent<SpriteRenderer>();
         //var sprite = Resources.Load<Sprite>("fudgefuckericons/icons_08");
 
-        var texture = Icon.randomText();
+        var texture = Icon.GetTexture(iconNum);
 
         //Debug.LogError("error!" + texture);
 

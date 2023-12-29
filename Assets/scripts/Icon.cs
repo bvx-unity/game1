@@ -9,9 +9,6 @@ public class Icon
 
     private static List<Texture2D> _textures = new List<Texture2D>();
 
-    private static System.Random rnd = new System.Random();
-
-
     static Icon()
     {
         //_textures.Add(Resources.Load<Texture2D>("icons/icons_03"));
@@ -39,11 +36,15 @@ public class Icon
 
     }
 
-    public static Texture2D randomText()
+    public static int GetCount()
     {
-        int next = rnd.Next(_textures.Count);
+        return _textures.Count;
+    }
 
-        return _textures[next];
+    public static Texture2D GetTexture(int icon)
+    {
+        return _textures[icon];
+
     }
 
 }
