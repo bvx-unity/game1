@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -87,6 +88,32 @@ public class MainController : MonoBehaviour
     {
         frame++;
 
+        if (!Falling())
+        {
+            CheckFor3();
+        }
+
+    }
+
+    private void CheckFor3()
+    {
+        throw new NotImplementedException();
+    }
+
+    private bool Falling()
+    {
+        for (var i = 0; i < blocks.Length; i++)
+        {
+            for (var j = 0; j < blocks[i].Length; j++)
+            {
+                if (blocks[i][j].falling)
+                {
+
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     private void DestroyAllBlocks()
@@ -124,4 +151,6 @@ public class MainController : MonoBehaviour
 
         yield return null;
     }
+
+
 }

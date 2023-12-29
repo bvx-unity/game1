@@ -17,6 +17,8 @@ public class Block : MonoBehaviour
     public int col { get; set; }
     public int row { get; set; }
 
+    public bool falling { get; set; } = false;
+
     public MainController controller;
     internal int startRow;
 
@@ -58,12 +60,17 @@ public class Block : MonoBehaviour
 
         if (position.y > ypos)
         {
+            falling = true;
             position.y = position.y - speed;
             if (position.y < ypos)
             {
                 position.y = ypos;
             }
             icon3tran.position = position;
+        }
+        else
+        {
+            falling = false;
         }
 
         if (Input.GetMouseButtonUp(0))
