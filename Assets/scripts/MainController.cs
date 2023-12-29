@@ -15,14 +15,13 @@ public class MainController : MonoBehaviour
 
     const int WAIT_FRAMES = 25;
 
-    const int MAX_BLOCKS = 190;
-
     private int frame = 0;
 
     public Block[][] blocks;
 
     private int blocksCount = 0;
     private int waitTillFrame = 0;
+    private Background backCmp;
 
     void AddBlock(int row, int col)
     {
@@ -56,9 +55,19 @@ public class MainController : MonoBehaviour
         }
     }
 
+    void AddBack()
+    {
+        var back = new GameObject("Back");
+
+        backCmp = back.AddComponent<Background>();
+
+    }
+
     // Start is called before the first frame update
     void Start()
     {
+
+        AddBack();
 
         blocks = new Block[9][];
 
