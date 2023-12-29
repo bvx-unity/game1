@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class Background : MonoBehaviour
 {
-    private const float top = 3.0f;
+    private const float top = -5f;
 
-    private const float side = -2.2f;
+    private const float side = -2.3f;
 
 
     private GameObject backgroundGO;
@@ -21,17 +21,18 @@ public class Background : MonoBehaviour
 
         var spriteRenderer = backgroundGO.AddComponent<SpriteRenderer>();
         //var sprite = Resources.Load<Sprite>("fudgefuckericons/icons_08");
-        var texture = Resources.Load<Texture2D>("back/background1");
+        var texture = Resources.Load<Texture2D>("back/background4");
 
         Debug.LogError("error!" + texture);
 
-        var sprite = Sprite.Create(texture, new Rect(0, 0, 38, 38), new Vector2(0, 0));
+        var sprite = Sprite.Create(texture, new Rect(0, 0, 490, 1060), new Vector2(0, 0));
 
         spriteRenderer.sprite = sprite;
 
         Vector2 v2 = new Vector2(side, top);
 
         backgroundTrans.position = v2;
+        //backgroundTrans.localScale = new Vector2(0.46f, 0.48f);
 
         backgroundGO.tag = "back";
 
