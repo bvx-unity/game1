@@ -25,7 +25,7 @@ public class Background : MonoBehaviour
 
         Debug.LogError("error!" + texture);
 
-        var sprite = Sprite.Create(texture, new Rect(0, 0, 490, 1060), new Vector2(0, 0));
+        var sprite = Sprite.Create(texture, new Rect(0, 0, 490, 360), new Vector2(0, 0));
 
         spriteRenderer.sprite = sprite;
 
