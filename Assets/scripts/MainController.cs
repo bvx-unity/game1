@@ -89,20 +89,28 @@ public class MainController : MonoBehaviour
 
         if (!Falling())
         {
-            CheckFor3();
+            if (!CheckFor3Row())
+            {
+                if (!CheckFor3Col())
+                {
+
+                }
+            }
         }
 
     }
 
-    private void CheckFor3()
+    private bool CheckFor3Col()
     {
         List<Block> matchRow = new();
         var currentColour = -1;
-        for (var i = 0; i < blocks.Length; i++)
+        for (var j = 0; j < blocks.Length; j++)
         {
-            for (var j = 0; j < blocks[i].Length; j++)
+            for (var i = 0; i < blocks.Length; i++)
             {
-                if (currentColour != blocks[i][j].iconNum || j == blocks[i].Length + 1)
+
+
+                if (currentColour != blocks[i][j].iconNum || j == blocks.Length + 1)
                 {
 
                     if (matchRow.Count > 2)
@@ -112,7 +120,7 @@ public class MainController : MonoBehaviour
 
                             DestroyBlock(db.row, db.col);
                         }
-                        return;
+                        return true;
                     }
 
                     currentColour = blocks[i][j].iconNum;
@@ -128,6 +136,45 @@ public class MainController : MonoBehaviour
 
             }
         }
+        return false;
+    }
+
+    private bool CheckFor3Row()
+    {
+        List<Block> matchRow = new();
+        var currentColour = -1;
+        for (var i = 0; i < blocks.Length; i++)
+        {
+
+            for (var j = 0; j < blocks[i].Length; j++)
+            {
+                if (currentColour != blocks[i][j].iconNum || j == blocks[i].Length + 1)
+                {
+
+                    if (matchRow.Count > 2)
+                    {
+                        foreach (var db in matchRow)
+                        {
+
+                            DestroyBlock(db.row, db.col);
+                        }
+                        return true;
+                    }
+
+                    currentColour = blocks[i][j].iconNum;
+                    matchRow = new()
+                    {
+                        blocks[i][j]
+                    };
+                }
+                else
+                {
+                    matchRow.Add(blocks[i][j]);
+                }
+
+            }
+        }
+        return false;
     }
 
     private bool Falling()
