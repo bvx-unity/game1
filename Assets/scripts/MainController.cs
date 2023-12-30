@@ -83,20 +83,23 @@ public class MainController : MonoBehaviour
     {
         frame++;
 
-        if (!Falling() && notRun)
+        if (Input.GetMouseButtonUp(0))
         {
-            if (!CheckFor3Row())
+            if (!Falling())
             {
-                if (!CheckFor3Col())
+                if (!CheckFor3Row())
                 {
+                    if (!CheckFor3Col())
+                    {
 
+                    }
                 }
+
+                ReplaceMissingBlocks();
+
+                notRun = false;
+
             }
-
-            ReplaceMissingBlocks();
-
-            notRun = false;
-
         }
 
     }
