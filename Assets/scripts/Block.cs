@@ -11,7 +11,7 @@ public class Block : MonoBehaviour
     private const float floor = -3.0f;
 
     private const float side = -2.2f;
-    private int iconNum;
+    public int iconNum { get; private set; }
     private GameObject icon3;
     private Transform icon3tran;
     public int col { get; set; }
