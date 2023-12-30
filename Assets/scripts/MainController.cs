@@ -16,8 +16,9 @@ public class MainController : MonoBehaviour
     private Header headCmp;
 
     private AtomicBoolean ignoreInput = new();
+    private bool notRun = true;
 
-    void AddBlock(int row, int col)
+    void AddBlock(int row, int col, int missingBlocks = 0)
     {
         var blk = new GameObject("Block" + blocksCount);
 
@@ -25,13 +26,8 @@ public class MainController : MonoBehaviour
 
         blocksCount++;
         blockCmp.col = col;
-        blockCmp.startRow = row;
+        blockCmp.startRow = row + missingBlocks;
         blockCmp.controller = this;
-
-        if (row == 9)
-        {
-            row = 8;
-        }
 
         blockCmp.row = row;
 
@@ -87,7 +83,7 @@ public class MainController : MonoBehaviour
     {
         frame++;
 
-        if (!Falling())
+        if (!Falling() && notRun)
         {
             if (!CheckFor3Row())
             {
@@ -96,8 +92,43 @@ public class MainController : MonoBehaviour
 
                 }
             }
+
+            ReplaceMissingBlocks();
+
+            notRun = false;
+
         }
 
+    }
+
+    private void ReplaceMissingBlocks()
+    {
+        for (var j = 0; j < 9; j++)
+        {
+
+            var missingBlocks = 0;
+
+            for (var i = 0; i < 9; i++)
+            {
+                if (blocks[i][j] is null)
+                {
+                    missingBlocks++;
+                }
+                else
+                {
+                    if (missingBlocks > 0)
+                    {
+                        blocks[i - missingBlocks][j] = blocks[i][j];
+                        blocks[i][j].row = i - missingBlocks;
+                    }
+                }
+
+            }
+            for (var m = 8 - missingBlocks; m < 9; m++)
+            {
+                AddBlock(m, j, missingBlocks);
+            }
+        }
     }
 
     private bool CheckFor3Col()
@@ -207,12 +238,7 @@ public class MainController : MonoBehaviour
     private void DestroyBlock(int row, int col)
     {
         Destroy(blocks[row][col].gameObject);
-        for (var i = row; i < 8; i++)
-        {
-            blocks[i][col] = blocks[i + 1][col];
-            blocks[i][col].row = i;
-        }
-        AddBlock(9, col);
+        blocks[row][col] = null;
     }
 
     internal IEnumerator Clicked(int row, int col)
@@ -223,7 +249,6 @@ public class MainController : MonoBehaviour
             if (ignoreInput.CompareAndSet(false, true))
             {
                 DestroyBlock(row, col);
-
             }
         }
         finally
