@@ -16,7 +16,7 @@ public class MainController : MonoBehaviour
     private Header headCmp;
 
     private AtomicBoolean ignoreInput = new();
-    private bool notRun = true;
+
 
     void AddBlock(int row, int col, int missingBlocks = 0)
     {
@@ -32,6 +32,7 @@ public class MainController : MonoBehaviour
         blockCmp.row = row;
 
         blocks[row][col] = blockCmp;
+
     }
 
     void AddBlocks(int row)
@@ -52,7 +53,6 @@ public class MainController : MonoBehaviour
 
     }
 
-
     void AddHeader()
     {
         var back = new GameObject("header");
@@ -65,7 +65,7 @@ public class MainController : MonoBehaviour
     void Start()
     {
 
-        AddHeader();
+        //AddHeader();
         AddFooter();
 
         blocks = new Block[9][];
@@ -85,22 +85,36 @@ public class MainController : MonoBehaviour
 
         if (Input.GetMouseButtonUp(0))
         {
-            if (!Falling())
+
+            if (!ignoreInput.Value)
             {
-                if (!CheckFor3Row())
+                if (!Falling())
                 {
-                    if (!CheckFor3Col())
+                    var updateRequired = true;
+                    if (!CheckFor3Row())
+                    {
+                        //if (!CheckFor3Col())
+                        //{
+                        updateRequired = false;
+                        //}
+                    }
+
+                    if (updateRequired)
                     {
 
+                        if (ignoreInput.CompareAndSet(false, true))
+                        {
+                            ReplaceMissingBlocks();
+                            ignoreInput.CompareAndSet(true, false);
+
+                        }
+
                     }
+
                 }
-
-                ReplaceMissingBlocks();
-
-                notRun = false;
-
             }
         }
+
 
     }
 
@@ -127,9 +141,13 @@ public class MainController : MonoBehaviour
                 }
 
             }
-            for (var m = 8 - missingBlocks; m < 9; m++)
+            if (missingBlocks > 0)
             {
-                AddBlock(m, j, missingBlocks);
+                for (var m = 9 - missingBlocks; m < 9; m++)
+                {
+                    AddBlock(m, j, missingBlocks);
+                    Debug.Log("Adding block " + m + " col " + j + " missing " + missingBlocks);
+                }
             }
         }
     }
@@ -242,6 +260,7 @@ public class MainController : MonoBehaviour
     {
         Destroy(blocks[row][col].gameObject);
         blocks[row][col] = null;
+        Debug.Log("Destroy block " + row + " " + col);
     }
 
     internal IEnumerator Clicked(int row, int col)
