@@ -83,20 +83,29 @@ public class MainController : MonoBehaviour
     {
         frame++;
 
-        if (Input.GetMouseButtonUp(0))
-        {
 
-            if (!ignoreInput.Value)
+        if (!ignoreInput.Value)
+        {
+            if (MissingBlocks())
+            {
+                if (ignoreInput.CompareAndSet(false, true))
+                {
+                    ReplaceMissingBlocks();
+                    ignoreInput.CompareAndSet(true, false);
+
+                }
+            }
+            else
             {
                 if (!Falling())
                 {
                     var updateRequired = true;
                     if (!CheckFor3Row())
                     {
-                        //if (!CheckFor3Col())
-                        //{
-                        updateRequired = false;
-                        //}
+                        if (!CheckFor3Col())
+                        {
+                            updateRequired = false;
+                        }
                     }
 
                     if (updateRequired)
@@ -110,12 +119,28 @@ public class MainController : MonoBehaviour
                         }
 
                     }
-
                 }
             }
         }
 
 
+
+    }
+
+    private bool MissingBlocks()
+    {
+        for (var i = 0; i < blocks.Length; i++)
+        {
+            for (var j = 0; j < blocks[i].Length; j++)
+            {
+                if (blocks[i][j] is null)
+                {
+
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     private void ReplaceMissingBlocks()
