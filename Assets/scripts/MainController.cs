@@ -83,6 +83,12 @@ public class MainController : MonoBehaviour
     {
         frame++;
 
+        // Debug.LogWarning("Update");
+
+        // if (Input.GetMouseButton(0))
+        // {
+        //     Debug.LogError("Click");
+        // }
 
         if (!ignoreInput.Value)
         {
@@ -171,7 +177,7 @@ public class MainController : MonoBehaviour
                 for (var m = 9 - missingBlocks; m < 9; m++)
                 {
                     AddBlock(m, j, missingBlocks);
-                    Debug.Log("Adding block " + m + " col " + j + " missing " + missingBlocks);
+                    //Debug.Log("Adding block " + m + " col " + j + " missing " + missingBlocks);
                 }
             }
         }
@@ -285,7 +291,7 @@ public class MainController : MonoBehaviour
     {
         Destroy(blocks[row][col].gameObject);
         blocks[row][col] = null;
-        Debug.Log("Destroy block " + row + " " + col);
+        //Debug.Log("Destroy block " + row + " " + col);
     }
 
     internal IEnumerator Clicked(int row, int col)
