@@ -73,8 +73,12 @@ public class Block : MonoBehaviour
             falling = false;
         }
 
+        var down = Input.GetMouseButtonDown(0);
+        var up = Input.GetMouseButtonUp(0);
+        var pressed = Input.GetMouseButton(0);
 
-        if (Input.GetMouseButtonDown(0))
+
+        if (down || up || pressed)
         {
 
             var worldpos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
@@ -85,7 +89,20 @@ public class Block : MonoBehaviour
             {
                 if (worldpos.y >= myloc.y && worldpos.y <= myloc.y + rowheight)
                 {
-                    Debug.Log("Clicked " + row + ":" + col);
+                    if (down)
+                    {
+                        Debug.Log("Clicked Down " + row + ":" + col);
+                    }
+                    else if (up)
+                    {
+                        Debug.Log("Clicked Up" + row + ":" + col);
+                    }
+                    else if (pressed)
+                    {
+                        Debug.Log("Clicked pressed" + row + ":" + col);
+                    }
+
+
                     //StartCoroutine(controller.Clicked(row, col));
                 }
             }
