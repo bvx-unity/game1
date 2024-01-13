@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class MainController : MonoBehaviour
 {
@@ -16,7 +17,7 @@ public class MainController : MonoBehaviour
     private Header headCmp;
 
     private AtomicBoolean ignoreInput = new();
-
+    private GameObject button;
 
     void AddBlock(int row, int col, int missingBlocks = 0)
     {
@@ -65,7 +66,7 @@ public class MainController : MonoBehaviour
     void Start()
     {
 
-        //AddHeader();
+        AddHeader();
         AddFooter();
 
         blocks = new Block[9][];
@@ -76,6 +77,35 @@ public class MainController : MonoBehaviour
             AddBlocks(i);
         }
 
+        AddButton();
+
+    }
+
+    private void AddButton()
+    {
+
+        var position = new Vector2(-0.5f, -4.5f);
+        var size = new Vector2(1, 1);
+
+        button = new GameObject("Button");
+        var spriteRenderer = button.AddComponent<SpriteRenderer>();
+        //var sprite = Resources.Load<Sprite>("fudgefuckericons/icons_08");
+
+        var texture = Resources.Load<Texture2D>("ui/buttons/play");
+
+        //Debug.LogError("error!" + texture);
+
+        var sprite = Sprite.Create(texture, new Rect(0, 0, 112, 110), new Vector2(0, 0));
+
+        spriteRenderer.sprite = sprite;
+
+        button.transform.position = position;
+
+    }
+
+    private void ClickButton()
+    {
+        Debug.LogWarning("yayyy");
     }
 
     // Update is called once per frame
@@ -247,6 +277,13 @@ public class MainController : MonoBehaviour
                 }
 
                 return true;
+            }
+            else if (countForward > 1 && countUp > 1)
+            {
+                blocks[row][col].markForDelete = true;
+                blocks[row + 1][col].markForDelete = true;
+                blocks[row][col + 1].markForDelete = true;
+                blocks[row + 1][col + 1].markForDelete = true;
             }
         }
 
