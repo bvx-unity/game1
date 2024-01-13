@@ -19,6 +19,9 @@ public class Block : MonoBehaviour
 
     public bool falling { get; set; } = false;
 
+    public bool markForDelete { get; set; } = false;
+
+
     public MainController controller;
     internal int startRow;
 
