@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -18,6 +19,8 @@ public class MainController : MonoBehaviour
 
     private AtomicBoolean ignoreInput = new();
     private GameObject button;
+    private GameObject text;
+    private TextMeshProUGUI textMesh;
 
     void AddBlock(int row, int col, int missingBlocks = 0)
     {
@@ -175,6 +178,30 @@ public class MainController : MonoBehaviour
             }
         }
 
+    }
+
+    private void UpdateDebugData()
+    {
+        if (text == null)
+        {
+            text = GameObject.Find("DebugText");
+            Debug.Log("got text " + text);
+            textMesh = text.GetComponent<TextMeshProUGUI>();
+            var comps = text.GetComponents<Component>();
+            foreach (var comp in comps)
+            {
+                Debug.Log("got text " + comp);
+            }
+
+
+
+        }
+
+        var status = "Frame: " + frame + "\n" +
+        "ignoreInput: " + ignoreInput.Value + "\n" +
+        "Falling: " + Falling();
+
+        textMesh.SetText(status);
     }
 
     private bool MissingBlocks()
@@ -352,14 +379,17 @@ public class MainController : MonoBehaviour
 
     private bool Falling()
     {
-        for (var i = 0; i < blocks.Length; i++)
+        if (blocks != null)
         {
-            for (var j = 0; j < blocks[i].Length; j++)
+            for (var i = 0; i < blocks.Length; i++)
             {
-                if (blocks[i][j] != null && blocks[i][j].falling)
+                for (var j = 0; j < blocks[i].Length; j++)
                 {
+                    if (blocks[i][j] != null && blocks[i][j].falling)
+                    {
 
-                    return true;
+                        return true;
+                    }
                 }
             }
         }
@@ -401,6 +431,25 @@ public class MainController : MonoBehaviour
         }
 
         yield return null;
+    }
+
+    void Awake()
+    {
+        // Uncommenting this will cause framerate to drop to 10 frames per second.
+        // This will mean that FixedUpdate is called more often than Update.
+        //Application.targetFrameRate = 10;
+        StartCoroutine(Loop());
+    }
+
+    // Update both CountsPerSecond values every second.
+    IEnumerator Loop()
+    {
+        while (true)
+        {
+            UpdateDebugData();
+            yield return new WaitForSeconds(0.2f);
+
+        }
     }
 
 
