@@ -103,11 +103,6 @@ public class MainController : MonoBehaviour
 
     }
 
-    private void ClickButton()
-    {
-        Debug.LogWarning("yayyy");
-    }
-
     // Update is called once per frame
     void Update()
     {
@@ -115,71 +110,68 @@ public class MainController : MonoBehaviour
 
         if (!ignoreInput.Value)
         {
-            if (MissingBlocks())
-            {
-                if (ignoreInput.CompareAndSet(false, true))
-                {
-                    ReplaceMissingBlocks();
-                    ignoreInput.CompareAndSet(true, false);
 
-                }
-            }
-            else
+            if (!Falling())
             {
-                if (!Falling())
+                if (MissingBlocks())
                 {
-                    var updateRequired = true;
-                    if (CheckBlocks())
+                    if (ignoreInput.CompareAndSet(false, true))
                     {
-                        DestroyBlocks();
+                        ReplaceMissingBlocks();
+                        ignoreInput.CompareAndSet(true, false);
 
-                        updateRequired = false;
+                    }
+                }
+
+                var updateRequired = true;
+                if (CheckBlocks())
+                {
+                    DestroyBlocks();
+
+                    updateRequired = false;
+                }
+
+
+                if (updateRequired)
+                {
+
+                    if (ignoreInput.CompareAndSet(false, true))
+                    {
+                        ReplaceMissingBlocks();
+                        ignoreInput.CompareAndSet(true, false);
+
                     }
 
+                }
 
-                    if (updateRequired)
+                var down = Input.GetMouseButtonDown(0);
+                var up = Input.GetMouseButtonUp(0);
+                var pressed = Input.GetMouseButton(0);
+
+
+                if (up)
+                {
+
+                    var worldpos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+
+                    var myloc = button.transform.localPosition;
+
+                    if (worldpos.x >= myloc.x && worldpos.x <= myloc.x + 1)
                     {
-
-                        if (ignoreInput.CompareAndSet(false, true))
+                        if (worldpos.y >= myloc.y && worldpos.y <= myloc.y + 1)
                         {
-                            ReplaceMissingBlocks();
-                            ignoreInput.CompareAndSet(true, false);
 
+                            if (ignoreInput.CompareAndSet(false, true))
+                            {
+                                //Debug.Log("Clicked Play");
+                                DestroyAllBlocks();
+                                ReplaceMissingBlocks();
+                                ignoreInput.CompareAndSet(true, false);
+                            }
+                            //StartCoroutine(controller.Clicked(row, col));
                         }
-
                     }
                 }
-            }
-
-
-            var down = Input.GetMouseButtonDown(0);
-            var up = Input.GetMouseButtonUp(0);
-            var pressed = Input.GetMouseButton(0);
-
-
-            if (up)
-            {
-
-                var worldpos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-
-                var myloc = button.transform.localPosition;
-
-                if (worldpos.x >= myloc.x && worldpos.x <= myloc.x + 1)
-                {
-                    if (worldpos.y >= myloc.y && worldpos.y <= myloc.y + 1)
-                    {
-
-                        if (ignoreInput.CompareAndSet(false, true))
-                        {
-                            Debug.Log("Clicked Play");
-                            DestroyAllBlocks();
-                            ReplaceMissingBlocks();
-                            ignoreInput.CompareAndSet(true, false);
-                        }
-                        //StartCoroutine(controller.Clicked(row, col));
-                    }
-                }
-
             }
         }
 
@@ -364,7 +356,7 @@ public class MainController : MonoBehaviour
         {
             for (var j = 0; j < blocks[i].Length; j++)
             {
-                if (blocks[i][j].falling)
+                if (blocks[i][j] != null && blocks[i][j].falling)
                 {
 
                     return true;
