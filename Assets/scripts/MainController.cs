@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class MainController : MonoBehaviour
 {
@@ -16,7 +17,7 @@ public class MainController : MonoBehaviour
     private Header headCmp;
 
     private AtomicBoolean ignoreInput = new();
-
+    private GameObject button;
 
     void AddBlock(int row, int col, int missingBlocks = 0)
     {
@@ -65,7 +66,7 @@ public class MainController : MonoBehaviour
     void Start()
     {
 
-        //AddHeader();
+        AddHeader();
         AddFooter();
 
         blocks = new Block[9][];
@@ -76,19 +77,41 @@ public class MainController : MonoBehaviour
             AddBlocks(i);
         }
 
+        AddButton();
+
+    }
+
+    private void AddButton()
+    {
+
+        var position = new Vector2(-0.5f, -4.5f);
+        var size = new Vector2(1, 1);
+
+        button = new GameObject("Button");
+        var spriteRenderer = button.AddComponent<SpriteRenderer>();
+        //var sprite = Resources.Load<Sprite>("fudgefuckericons/icons_08");
+
+        var texture = Resources.Load<Texture2D>("ui/buttons/play");
+
+        //Debug.LogError("error!" + texture);
+
+        var sprite = Sprite.Create(texture, new Rect(0, 0, 112, 110), new Vector2(0, 0));
+
+        spriteRenderer.sprite = sprite;
+
+        button.transform.position = position;
+
+    }
+
+    private void ClickButton()
+    {
+        Debug.LogWarning("yayyy");
     }
 
     // Update is called once per frame
     void Update()
     {
         frame++;
-
-        // Debug.LogWarning("Update");
-
-        // if (Input.GetMouseButton(0))
-        // {
-        //     Debug.LogError("Click");
-        // }
 
         if (!ignoreInput.Value)
         {
@@ -106,13 +129,13 @@ public class MainController : MonoBehaviour
                 if (!Falling())
                 {
                     var updateRequired = true;
-                    if (!CheckFor3Row())
+                    if (CheckBlocks())
                     {
-                        if (!CheckFor3Col())
-                        {
-                            updateRequired = false;
-                        }
+                        DestroyBlocks();
+
+                        updateRequired = false;
                     }
+
 
                     if (updateRequired)
                     {
@@ -127,9 +150,38 @@ public class MainController : MonoBehaviour
                     }
                 }
             }
+
+
+            var down = Input.GetMouseButtonDown(0);
+            var up = Input.GetMouseButtonUp(0);
+            var pressed = Input.GetMouseButton(0);
+
+
+            if (up)
+            {
+
+                var worldpos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+
+                var myloc = button.transform.localPosition;
+
+                if (worldpos.x >= myloc.x && worldpos.x <= myloc.x + 1)
+                {
+                    if (worldpos.y >= myloc.y && worldpos.y <= myloc.y + 1)
+                    {
+
+                        if (ignoreInput.CompareAndSet(false, true))
+                        {
+                            Debug.Log("Clicked Play");
+                            DestroyAllBlocks();
+                            ReplaceMissingBlocks();
+                            ignoreInput.CompareAndSet(true, false);
+                        }
+                        //StartCoroutine(controller.Clicked(row, col));
+                    }
+                }
+
+            }
         }
-
-
 
     }
 
@@ -183,38 +235,41 @@ public class MainController : MonoBehaviour
         }
     }
 
-    private bool CheckFor3Col()
+    private void DestroyBlocks()
     {
-        List<Block> matchRow = new();
-        var currentColour = -1;
-        for (var j = 0; j < blocks.Length; j++)
+
+        for (var row = 0; row < blocks.Length; row++)
         {
-            for (var i = 0; i < blocks.Length; i++)
+
+            for (var col = 0; col < blocks[row].Length; col++)
             {
 
-
-                if (currentColour != blocks[i][j].iconNum || j == blocks.Length + 1)
+                if (blocks[row][col].markForDelete)
                 {
-
-                    if (matchRow.Count > 2)
-                    {
-                        foreach (var db in matchRow)
-                        {
-
-                            DestroyBlock(db.row, db.col);
-                        }
-                        return true;
-                    }
-
-                    currentColour = blocks[i][j].iconNum;
-                    matchRow = new()
-                    {
-                        blocks[i][j]
-                    };
+                    DestroyBlock(row, col);
                 }
-                else
+
+            }
+        }
+
+    }
+
+    /**
+    * Check for blocks for +3 in row or col
+    * and potential moves
+*/
+    private bool CheckBlocks()
+    {
+
+        for (var row = 0; row < blocks.Length; row++)
+        {
+
+            for (var col = 0; col < blocks[row].Length; col++)
+            {
+
+                if (CheckBlock(row, col))
                 {
-                    matchRow.Add(blocks[i][j]);
+                    return true;
                 }
 
             }
@@ -222,42 +277,85 @@ public class MainController : MonoBehaviour
         return false;
     }
 
-    private bool CheckFor3Row()
+    private bool CheckBlock(int row, int col)
     {
-        List<Block> matchRow = new();
-        var currentColour = -1;
-        for (var i = 0; i < blocks.Length; i++)
+
+        if (!blocks[row][col].markForDelete)
         {
+            var iconNum = blocks[row][col].iconNum;
 
-            for (var j = 0; j < blocks[i].Length; j++)
+            // check row
+            var countForward = BlockCountForward(row, col, iconNum);
+
+            if (countForward > 2)
             {
-                if (currentColour != blocks[i][j].iconNum || j == blocks[i].Length + 1)
+                for (var delCol = 0; delCol < countForward; delCol++)
                 {
-
-                    if (matchRow.Count > 2)
-                    {
-                        foreach (var db in matchRow)
-                        {
-
-                            DestroyBlock(db.row, db.col);
-                        }
-                        return true;
-                    }
-
-                    currentColour = blocks[i][j].iconNum;
-                    matchRow = new()
-                    {
-                        blocks[i][j]
-                    };
-                }
-                else
-                {
-                    matchRow.Add(blocks[i][j]);
+                    blocks[row][col + delCol].markForDelete = true;
                 }
 
+                return true;
+            }
+
+            // check col
+            var countUp = BlockCountUp(row, col, iconNum);
+
+            if (countUp > 2)
+            {
+                for (var delRow = 0; delRow < countUp; delRow++)
+                {
+                    blocks[row + delRow][col].markForDelete = true;
+                }
+
+                return true;
+            }
+            else if (countForward > 1 && countUp > 1)
+            {
+                blocks[row][col].markForDelete = true;
+                blocks[row + 1][col].markForDelete = true;
+                blocks[row][col + 1].markForDelete = true;
+                blocks[row + 1][col + 1].markForDelete = true;
             }
         }
+
         return false;
+
+    }
+
+    private int BlockCountForward(int row, int col, int iconNum)
+    {
+        var countForward = 1;
+        for (var checkCol = col + 1; checkCol < 9; checkCol++)
+        {
+            var checkColIcon = blocks[row][checkCol].iconNum;
+            if (checkColIcon == iconNum)
+            {
+                countForward++;
+            }
+            else
+            {
+                break;
+            }
+        }
+        return countForward;
+    }
+
+    private int BlockCountUp(int row, int col, int iconNum)
+    {
+        var countUp = 1;
+        for (var checkRow = row + 1; checkRow < 9; checkRow++)
+        {
+            var checkRowIcon = blocks[checkRow][col].iconNum;
+            if (checkRowIcon == iconNum)
+            {
+                countUp++;
+            }
+            else
+            {
+                break;
+            }
+        }
+        return countUp;
     }
 
     private bool Falling()
@@ -278,11 +376,12 @@ public class MainController : MonoBehaviour
 
     private void DestroyAllBlocks()
     {
-        var allBocks = GameObject.FindGameObjectsWithTag("block");
-
-        foreach (var b in allBocks)
+        for (var i = 0; i < blocks.Length; i++)
         {
-            Destroy(b);
+            for (var j = 0; j < blocks[i].Length; j++)
+            {
+                DestroyBlock(i, j);
+            }
         }
 
     }
