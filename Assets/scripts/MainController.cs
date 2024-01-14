@@ -199,21 +199,25 @@ public class MainController : MonoBehaviour
 
         var status = "Frame: " + frame + "\n" +
         "ignoreInput: " + ignoreInput.Value + "\n" +
-        "Falling: " + Falling();
+        "Falling: " + Falling() + "\n" +
+        "Missing Blocks: " + MissingBlocks();
 
         textMesh.SetText(status);
     }
 
     private bool MissingBlocks()
     {
-        for (var i = 0; i < blocks.Length; i++)
+        if (blocks != null)
         {
-            for (var j = 0; j < blocks[i].Length; j++)
+            for (var i = 0; i < blocks.Length; i++)
             {
-                if (blocks[i][j] is null)
+                for (var j = 0; j < blocks[i].Length; j++)
                 {
+                    if (blocks[i][j] is null)
+                    {
 
-                    return true;
+                        return true;
+                    }
                 }
             }
         }
