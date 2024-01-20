@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Security.Cryptography;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -22,6 +23,7 @@ public class MainController : MonoBehaviour
     private GameObject button;
     private GameObject text;
     private TextMeshProUGUI textMesh;
+    private int[] missingBlockCount = new int[9];
 
     void AddBlock(int row, int col, int missingBlocks = 0)
     {
@@ -203,7 +205,15 @@ public class MainController : MonoBehaviour
         "ignoreInput: " + ignoreInput.Value + "\n" +
         "Falling: " + Falling() + "\n" +
         "Missing Blocks: " + MissingBlocks() + "\n" +
-        "Replace Frame:" + replaceFrame;
+        "Replace Frame:" + replaceFrame + "\n" +
+        "Missing Block Counts: ";
+
+        for (var col = 0; col < missingBlockCount.Length; col++)
+        {
+            status += missingBlockCount[col] + " ";
+        }
+
+        status += "\n";
 
         textMesh.SetText(status);
     }
@@ -250,11 +260,15 @@ public class MainController : MonoBehaviour
                 }
 
             }
+
+            missingBlockCount[j] = missingBlocks;
+
             if (missingBlocks > 0)
             {
-                for (var m = 9 - missingBlocks; m < 9; m++)
+                for (var m = 0; m < missingBlocks; m++)
                 {
-                    AddBlock(m, j, missingBlocks);
+                    var newRow = (9 - missingBlocks) + m;
+                    AddBlock(newRow, j, missingBlocks);
                     //Debug.Log("Adding block " + m + " col " + j + " missing " + missingBlocks);
                 }
             }
