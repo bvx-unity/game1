@@ -9,6 +9,7 @@ public class MainController : MonoBehaviour
 {
 
     private int frame = 0;
+    private int replaceFrame = 0;
 
     public Block[][] blocks;
 
@@ -121,6 +122,7 @@ public class MainController : MonoBehaviour
                     if (ignoreInput.CompareAndSet(false, true))
                     {
                         ReplaceMissingBlocks();
+                        replaceFrame = frame;
                         ignoreInput.CompareAndSet(true, false);
 
                     }
@@ -200,7 +202,8 @@ public class MainController : MonoBehaviour
         var status = "Frame: " + frame + "\n" +
         "ignoreInput: " + ignoreInput.Value + "\n" +
         "Falling: " + Falling() + "\n" +
-        "Missing Blocks: " + MissingBlocks();
+        "Missing Blocks: " + MissingBlocks() + "\n" +
+        "Replace Frame:" + replaceFrame;
 
         textMesh.SetText(status);
     }
