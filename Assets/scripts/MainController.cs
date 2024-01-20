@@ -27,6 +27,8 @@ public class MainController : MonoBehaviour
 
     void AddBlock(int row, int col, int missingBlocks = 0)
     {
+        
+        Debug.Log("Adding block " + blocksCount + " @ " + row + " col " + col + " missing " + missingBlocks);
         var blk = new GameObject("Block" + blocksCount);
 
         var blockCmp = blk.AddComponent<Block>();
