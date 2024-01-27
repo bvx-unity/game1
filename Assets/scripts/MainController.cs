@@ -158,6 +158,7 @@ public class MainController : MonoBehaviour
                             {
                                 //Debug.Log("Clicked Play");
                                 DestroyAllBlocks();
+                                ReplaceMissingBlocks();
                                 ignoreInput.CompareAndSet(true, false);
                             }
                             //StartCoroutine(controller.Clicked(row, col));
@@ -389,15 +390,22 @@ public class MainController : MonoBehaviour
             {
                 for (var j = 0; j < blocks[i].Length; j++)
                 {
-                    if (blocks[i][j] != null && blocks[i][j].falling)
+                    if (blocks[i][j] != null)
                     {
-
+                        if (blocks[i][j].falling)
+                        {
+                            return true;
+                        }
+                    }
+                    else
+                    {
                         return true;
                     }
                 }
             }
+            return false;
         }
-        return false;
+        return true;
     }
 
     private void DestroyAllBlocks()
