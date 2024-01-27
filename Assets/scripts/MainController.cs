@@ -121,53 +121,57 @@ public class MainController : MonoBehaviour
 
             if (!Falling())
             {
-
-                if (CheckBlocks())
+                if (ignoreInput.CompareAndSet(false, true))
                 {
-                    DestroyBlocks();
-                }
-
-                if (MissingBlocks())
-                {
-                    if (ignoreInput.CompareAndSet(false, true))
+                    try
                     {
-                        ReplaceMissingBlocks();
-                        replaceFrame = frame;
-                        ignoreInput.CompareAndSet(true, false);
+                        if (CheckBlocks())
+                        {
+                            DestroyBlocks();
+                        }
 
-                    }
-                }
-
-                var down = Input.GetMouseButtonDown(0);
-                var up = Input.GetMouseButtonUp(0);
-                var pressed = Input.GetMouseButton(0);
-
-                if (up)
-                {
-
-                    var worldpos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-
-                    var myloc = button.transform.localPosition;
-
-                    if (worldpos.x >= myloc.x && worldpos.x <= myloc.x + 1)
-                    {
-                        if (worldpos.y >= myloc.y && worldpos.y <= myloc.y + 1)
+                        if (MissingBlocks())
                         {
 
-                            if (ignoreInput.CompareAndSet(false, true))
-                            {
-                                //Debug.Log("Clicked Play");
-                                DestroyAllBlocks();
-                                ReplaceMissingBlocks();
-                                ignoreInput.CompareAndSet(true, false);
-                            }
-                            //StartCoroutine(controller.Clicked(row, col));
+                            ReplaceMissingBlocks();
+                            replaceFrame = frame;
+
+
+
                         }
+
+                        var down = Input.GetMouseButtonDown(0);
+                        var up = Input.GetMouseButtonUp(0);
+                        var pressed = Input.GetMouseButton(0);
+
+                        if (up)
+                        {
+
+                            var worldpos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+
+                            var myloc = button.transform.localPosition;
+
+                            if (worldpos.x >= myloc.x && worldpos.x <= myloc.x + 1)
+                            {
+                                if (worldpos.y >= myloc.y && worldpos.y <= myloc.y + 1)
+                                {
+
+                                    //Debug.Log("Clicked Play");
+                                    DestroyAllBlocks();
+                                    ReplaceMissingBlocks();
+
+                                    //StartCoroutine(controller.Clicked(row, col));
+                                }
+                            }
+                        }
+                    }
+                    finally
+                    {
+                        ignoreInput.CompareAndSet(true, false);
                     }
                 }
             }
         }
-
     }
 
     private void UpdateDebugData()
