@@ -27,7 +27,7 @@ public class MainController : MonoBehaviour
 
     void AddBlock(int row, int col, int missingBlocks = 0)
     {
-        
+
         Debug.Log("Adding block " + blocksCount + " @ " + row + " col " + col + " missing " + missingBlocks);
         var blk = new GameObject("Block" + blocksCount);
 
@@ -121,6 +121,12 @@ public class MainController : MonoBehaviour
 
             if (!Falling())
             {
+
+                if (CheckBlocks())
+                {
+                    DestroyBlocks();
+                }
+
                 if (MissingBlocks())
                 {
                     if (ignoreInput.CompareAndSet(false, true))
@@ -132,31 +138,9 @@ public class MainController : MonoBehaviour
                     }
                 }
 
-                var updateRequired = true;
-                if (CheckBlocks())
-                {
-                    DestroyBlocks();
-
-                    updateRequired = false;
-                }
-
-
-                if (updateRequired)
-                {
-
-                    if (ignoreInput.CompareAndSet(false, true))
-                    {
-                        ReplaceMissingBlocks();
-                        ignoreInput.CompareAndSet(true, false);
-
-                    }
-
-                }
-
                 var down = Input.GetMouseButtonDown(0);
                 var up = Input.GetMouseButtonUp(0);
                 var pressed = Input.GetMouseButton(0);
-
 
                 if (up)
                 {
@@ -174,7 +158,6 @@ public class MainController : MonoBehaviour
                             {
                                 //Debug.Log("Clicked Play");
                                 DestroyAllBlocks();
-                                ReplaceMissingBlocks();
                                 ignoreInput.CompareAndSet(true, false);
                             }
                             //StartCoroutine(controller.Clicked(row, col));
@@ -198,8 +181,6 @@ public class MainController : MonoBehaviour
             {
                 Debug.Log("got text " + comp);
             }
-
-
 
         }
 
@@ -322,7 +303,7 @@ public class MainController : MonoBehaviour
     private bool CheckBlock(int row, int col)
     {
 
-        if (!blocks[row][col].markForDelete)
+        if (blocks[row][col] != null && !blocks[row][col].markForDelete)
         {
             var iconNum = blocks[row][col].iconNum;
 
